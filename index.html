@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sam’s University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--card:#fffaf1;--ink:#3b2a20;--mute:#8a7667;--line:#eadfce;--sage:#7d9a7e;--sage-d:#4f6a50;--sage-l:#e0eadc;--shadow:0 1px 2px rgba(59,42,32,.06),0 8px 20px rgba(59,42,32,.07);--w:#7d9a7e;--h:#a77f9b;--c:#d1a24a;--p:#6f8fab;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1713;--card:#2a211b;--ink:#f1e6d6;--mute:#b3a08e;--line:#3d3027;--sage:#8fb190;--sage-d:#b2cfb3;--sage-l:#33423a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.25);--on:#1e1713}}
+:root[data-theme="dark"]{--bg:#1e1713;--card:#2a211b;--ink:#f1e6d6;--mute:#b3a08e;--line:#3d3027;--sage:#8fb190;--sage-d:#b2cfb3;--sage-l:#33423a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.25);--on:#1e1713}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#root{max-width:880px;margin:0 auto;padding:18px 14px 48px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;font-weight:650;letter-spacing:-.01em}
+h1{font-size:27px;line-height:1.15}h2{font-size:19px}
+.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gear{border:0;background:var(--card);color:var(--mute);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:var(--shadow);flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0;width:100%}
+textarea{resize:vertical;line-height:1.5}
+.focus{margin-top:14px}.focus input{font-family:Fraunces,Georgia,serif;font-size:17px;background:var(--card);margin-top:4px}
+.bar{height:12px;border-radius:99px;background:var(--sage-l);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .35s}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}
+.btn{border:0;background:var(--sage);color:var(--on);border-radius:12px;padding:9px 14px;font-weight:600;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--sage-d);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:#a4503f;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+.tab{border:0;background:var(--bg);color:var(--mute);border-radius:14px;padding:8px 0;flex:1;min-width:44px;font-weight:600}
+.tab.on{background:var(--sage);color:var(--on)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--k) 24%,transparent);color:var(--ink)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.k-w{--k:var(--w)}.k-e{--k:#d0894f}.k-m{--k:#9a86c7}.k-r{--k:#e0283a}.btn:disabled{opacity:.4;cursor:not-allowed}.pill:disabled{cursor:default}.k-h{--k:var(--h)}.k-c{--k:var(--c)}.k-p{--k:var(--p)}.k-a{--k:var(--mute)}
+.pill.off{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.item{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:8px}
+.item .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.time{font-weight:600;color:var(--sage-d);min-width:68px;font-size:13.5px}
+.ic{border:0;background:transparent;color:var(--mute);font-size:17px;padding:2px 6px;border-radius:8px}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--sage);background:transparent;color:var(--on);flex:none;display:grid;place-items:center;font-size:14px;padding:0}
+.chk.on{background:var(--sage)}
+.done .t{text-decoration:line-through;color:var(--mute)}
+.star.on{color:#c4872b}
+.empty{color:var(--mute);text-align:center;padding:14px 0 6px;font-size:14px}
+.two{display:grid;gap:14px}.two .card{margin:0}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr;margin-bottom:14px}}
+.days .item{width:100%;border:2px solid transparent;text-align:left}
+.days .item.on{border-color:var(--sage);background:var(--sage-l)}
+.days b{min-width:42px}
+.chip{display:inline-flex;align-items:center;background:var(--sage-l);border-radius:99px;overflow:hidden}
+.chip button{border:0;background:transparent;padding:6px 8px 6px 12px;font-weight:600}
+.chip button+button{padding:6px 10px 6px 2px;color:var(--mute)}
+.scrim{position:fixed;inset:0;background:rgba(30,20,12,.5);display:grid;place-items:center;padding:16px;z-index:5}
+.modal{background:var(--card);border-radius:24px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+.modal textarea{height:220px;font:12px/1.4 ui-monospace,Menlo,monospace}
+.msg{font-size:13px;color:var(--sage-d);min-height:18px;margin:8px 0 0}
+html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{color-scheme:dark;--bg:#110e0c;--card:#1c1715;--ink:#eadfca;--mute:#a69883;--line:#32281f;--sage:#8a2b3d;--sage-d:#dcc08f;--sage-l:#2c1a1e;--on:#f4ead6;--w:#6f9a6b;--h:#b8566a;--c:#d9c3a0;--p:#8fa39a;--shadow:0 10px 24px rgba(0,0,0,.45);--zb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' fill='%23e3d3b4'/%3E%3Cg fill='%23120e0c'%3E%3Cpath d='M8 0Q20 18 18 34Q16 48 24 60L14 60Q8 46 10 32Q10 16 2 4Z'/%3E%3Cpath d='M40 0Q50 14 56 30Q60 44 72 60L60 60Q48 48 44 32Q40 16 30 2Z'/%3E%3Cpath d='M70 0Q82 12 90 28Q95 40 98 52L90 54Q84 42 78 30Q70 16 62 4Z'/%3E%3C/g%3E%3C/svg%3E");--zd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23110e0c'/%3E%3Cg fill='%231a1410' transform='scale(1 1.67)'%3E%3Cpath d='M8 0Q20 18 18 34Q16 48 24 60L14 60Q8 46 10 32Q10 16 2 4Z'/%3E%3Cpath d='M40 0Q50 14 56 30Q60 44 72 60L60 60Q48 48 44 32Q40 16 30 2Z'/%3E%3Cpath d='M70 0Q82 12 90 28Q95 40 98 52L90 54Q84 42 78 30Q70 16 62 4Z'/%3E%3C/g%3E%3C/svg%3E")}
+body{background-color:var(--bg);background-image:var(--zd);background-size:var(--zs,100px 100px)}
+.card{border:1px solid var(--line)}
+.card::before{content:"";display:block;height:12px;margin:-18px -18px 14px;border-radius:24px 24px 0 0;background:var(--zb) 0 0/var(--zbs,50px 12px) repeat-x}
+header.card::before{height:64px;background-size:var(--zhs,100px 64px)}
+.bar i{background:linear-gradient(90deg,var(--sage),var(--w))}
+.chk.on{background:var(--w)}.star.on{color:var(--c)}.btn.danger{color:#e08a7c}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dw{text-align:center;color:var(--mute);font-size:12px}
+.cell{border:0;border-radius:12px;background:var(--bg);min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:600;padding:0}
+.cell.today{box-shadow:inset 0 0 0 2px var(--c)}.cell.sel{background:var(--sage);color:var(--on)}
+.dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--k)}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect}=React;const html=htm.bind(React.createElement);
+const KEY='sams-university-v1';
+const CO=[
+{id:'p1',code:'PRH 101',title:'Borikén: Taíno Roots & Contact',era:'Before 1493–1511',
+rd:[['Life in Borikén','The Taíno lived in villages called yucayeques led by caciques, farmed yuca, maize and sweet potatoes, and honored spiritual objects called cemíes. They called their island Borikén.'],['Columbus and Caparra','Columbus reached the island in 1493 on his second voyage. In 1508 Juan Ponce de León founded Caparra, the first Spanish settlement, and became its governor.'],['Encomienda and revolt','Spain forced Taíno labor through the encomienda system. Disease and overwork devastated the population, and a 1511 revolt led by Agüeybaná II was crushed.']],
+qz:[['What did the Taíno call their island?',['Borikén','Hispaniola','Caparra','Guánica'],0],['Who founded Caparra in 1508?',['Hernán Cortés','Juan Ponce de León','Francis Drake','Pedro Albizu Campos'],1],['What was a yucayeque?',['A village','A canoe','A fortress','A tax'],0]],
+ex:[['Which system forced Taíno labor for Spanish settlers?',['Encomienda','Commonwealth','Foraker Act','Autonomic Charter'],0],['Who led the 1511 Taíno revolt?',['Agüeybaná II','Ponce de León','Columbus','Muñoz Marín'],0],['In what year did Columbus reach the island?',['1403','1493','1521','1539'],1],['Which crop did the Taíno farm?',['Yuca','Wheat','Tea','Oats'],0]]},
+{id:'p2',code:'PRH 201',title:'Fortress Colony: Spanish Rule',era:'1508–1898',
+rd:[['Fortress of the Caribbean','San Juan’s harbor made the island a key military outpost. Work on El Morro began in 1539, Francis Drake’s attack failed in 1595, and a Dutch siege in 1625 burned the city but not the fort.'],['Sugar, coffee and slavery','Coastal plantations ran on the labor of enslaved Africans, while coffee grew in the highlands. Slavery in Puerto Rico ended in 1873.'],['Reform and rebellion','The Grito de Lares, on September 23, 1868, was a short-lived uprising for independence. In 1897 Spain granted an Autonomic Charter, just before the 1898 war.']],
+qz:[['Work on El Morro began in which year?',['1539','1625','1873','1898'],0],['When did slavery end in Puerto Rico?',['1595','1868','1873','1917'],2],['What was the Grito de Lares?',['An 1868 independence uprising','A Dutch invasion','A trade treaty','A hurricane'],0]],
+ex:[['Whose 1595 attack on San Juan failed?',['Francis Drake','Columbus','Cortés','Muñoz Marín'],0],['Which charter gave Puerto Rico self-rule in 1897?',['Autonomic Charter','Foraker Act','Jones Act','PROMESA'],0],['Which crop dominated coastal plantations?',['Sugar','Wheat','Oats','Cotton'],0],['The Grito de Lares sought…',['Independence from Spain','Statehood','U.S. citizenship','A new tax'],0]]},
+{id:'p3',code:'PRH 301',title:'Under the Stars and Stripes',era:'1898–1952',
+rd:[['Invasion and cession','U.S. troops landed at Guánica on July 25, 1898, during the Spanish–American War. The Treaty of Paris then transferred Puerto Rico from Spain to the United States.'],['Citizens, not equals','The Foraker Act of 1900 created a civil government with an appointed governor. The Insular Cases treated the island as unincorporated, and the Jones–Shafroth Act of 1917 granted U.S. citizenship.'],['Toward self-government','In 1937 police fired on Nationalist Party marchers in the Ponce Massacre. Luis Muñoz Marín became the first elected governor in 1948, and the Commonwealth constitution took effect on July 25, 1952.']],
+qz:[['Where did U.S. forces land in 1898?',['Guánica','Fajardo','Arecibo','Vieques'],0],['Which 1917 law granted U.S. citizenship?',['Jones–Shafroth Act','Foraker Act','PROMESA','Treaty of Paris'],0],['Who became the first elected governor in 1948?',['Luis Muñoz Marín','Pedro Albizu Campos','Ponce de León','Agüeybaná'],0]],
+ex:[['Which 1900 law set up civil government?',['Foraker Act','Jones Act','PROMESA','Public Law 600'],0],['The Ponce Massacre took place in which year?',['1898','1917','1937','1952'],2],['The Insular Cases described Puerto Rico as…',['Unincorporated','A state','Independent','A Spanish province'],0],['When did the Commonwealth constitution take effect?',['July 25, 1952','December 10, 1898','September 20, 2017','September 23, 1868'],0]]},
+{id:'p4',code:'PRH 401',title:'Modern Puerto Rico',era:'1952–today',
+rd:[['Bootstrap and migration','Operation Bootstrap used tax incentives to shift the economy from agriculture toward manufacturing. As jobs moved, hundreds of thousands of Puerto Ricans migrated to the mainland, especially New York.'],['The status question','Puerto Ricans debate statehood, Commonwealth, free association and independence. Plebiscites were held in 1967, 1993, 1998, 2012, 2017 and 2020; the 2020 vote favored statehood, but Congress has not acted.'],['Debt, storms and protests','A severe debt crisis led Congress to pass PROMESA in 2016, creating an oversight board. Hurricane María struck in September 2017, and mass protests in 2019 led Governor Ricardo Rosselló to resign.']],
+qz:[['Operation Bootstrap mainly promoted…',['Industrialization','Plantation slavery','Fort building','Independence'],0],['Which 2016 law created the oversight board?',['PROMESA','Foraker Act','Jones Act','Treaty of Paris'],0],['Hurricane María hit in which year?',['2003','2012','2017','2020'],2]],
+ex:[['Which governor resigned in 2019 after protests?',['Ricardo Rosselló','Luis Muñoz Marín','Sila Calderón','Felisa Rincón'],0],['Which outcome did a majority choose in the 2020 plebiscite?',['Yes to statehood','Independence','Spanish rule','Dutch rule'],0],['Since 1917, Puerto Ricans have held…',['U.S. citizenship','Spanish citizenship','No citizenship','Dutch citizenship'],0],['Where did many migrants settle?',['New York City area','Alaska','Hawaii','Greenland'],0]]}];
+const grade=p=>p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F';
+function Quiz({qs,onDone}){
+ const [a,setA]=useState({}),[sub,setSub]=useState(false);
+ const ok=qs.filter((q,i)=>a[i]===q[2]).length,pct=Math.round(ok/qs.length*100);
+ return html`<div>${qs.map((q,i)=>html`<div key=${i} style=${{marginTop:12}}><b>${i+1}. ${q[0]}</b>
+  <div className="row wrap" style=${{marginTop:6}}>${q[1].map((o,j)=>{const sel=a[i]===j,right=sub&&j===q[2];return html`<button key=${j} disabled=${sub} className=${'pill k-'+(right?'w':sub&&sel?'h':'a')+(sel||right?'':' off')} onClick=${()=>setA({...a,[i]:j})}>${o}</button>`})}</div></div>`)}
+  <div className="row wrap" style=${{marginTop:14}}>${sub?html`<b>${ok}/${qs.length} correct (${pct}%)</b><button className="btn ghost" onClick=${()=>{setA({});setSub(false)}}>Retake</button>`:html`<button className="btn" disabled=${Object.keys(a).length<qs.length} onClick=${()=>{setSub(true);onDone(pct)}}>Submit</button>`}</div></div>`}
+function Uni({u,onChange}){
+ const [ci,setCi]=useState(0),[mode,setMode]=useState('');
+ const rd=(u&&u.read)||{},sc=(u&&u.scores)||{},c=CO[ci];
+ const row=x=>{const r=Math.round(x.rd.filter((_,i)=>rd[x.id+i]).length/x.rd.length*100),q=sc[x.id+'q'],e=sc[x.id+'e'];return{r,q,e,fin:e==null?null:Math.round(r*.2+(q||0)*.3+e*.5)}};
+ const g=row(c),fins=CO.map(x=>row(x).fin).filter(x=>x!=null);
+ const gpa=fins.length?(fins.reduce((t,p)=>t+'FDCBA'.indexOf(grade(p)),0)/fins.length).toFixed(2):'—';
+ const save=(k,p)=>onChange({...u,read:rd,scores:{...sc,[c.id+k]:Math.max(p,sc[c.id+k]||0)}});
+ const open=g.r===100&&g.q!=null;
+ return html`<section className="card">
+  <h2>Sam’s University</h2><div className="sub">Puerto Rican history · GPA ${gpa}</div>
+  <div className="tabs">${CO.map((x,i)=>html`<button key=${x.id} className=${'tab'+(i===ci?' on':'')} onClick=${()=>{setCi(i);setMode('')}}>${x.code.slice(4)}</button>`)}</div>
+  <h2 style=${{fontSize:16,marginTop:8}}>${c.code}: ${c.title}</h2><div className="sub">${c.era}</div>
+  <div className="bar"><i style=${{width:g.r+'%'}}></i></div>
+  <b>Readings</b>
+  ${c.rd.map((r,i)=>html`<div key=${i} className="item" style=${{alignItems:'flex-start'}}>
+   <button className=${'chk'+(rd[c.id+i]?' on':'')} aria-label="Mark as read" onClick=${()=>onChange({...u,scores:sc,read:{...rd,[c.id+i]:!rd[c.id+i]}})}>${rd[c.id+i]?'✓':''}</button>
+   <div className="t"><b>${r[0]}</b><div style=${{fontSize:14,opacity:.85}}>${r[1]}</div></div></div>`)}
+  <div className="row wrap" style=${{marginTop:12}}>
+   <button className=${'btn'+(mode==='quiz'?'':' ghost')} onClick=${()=>setMode(mode==='quiz'?'':'quiz')}>Pop quiz${g.q==null?'':' · '+g.q+'%'}</button>
+   <button className=${'btn'+(mode==='exam'?'':' ghost')} disabled=${!open} onClick=${()=>setMode(mode==='exam'?'':'exam')}>Exam${g.e==null?'':' · '+g.e+'%'}</button></div>
+  ${!open&&html`<div className="sub" style=${{marginTop:6}}>Finish every reading and take the pop quiz to unlock the exam.</div>`}
+  ${mode==='quiz'&&html`<${Quiz} key=${c.id+'q'} qs=${c.qz} onDone=${p=>save('q',p)}/>`}
+  ${mode==='exam'&&open&&html`<${Quiz} key=${c.id+'e'} qs=${c.ex} onDone=${p=>save('e',p)}/>`}
+  <h2 style=${{fontSize:16,marginTop:18}}>Gradebook</h2>
+  ${CO.map(x=>{const y=row(x);return html`<div key=${x.id} className="item"><b style=${{minWidth:58}}>${x.code}</b><span className="t sub">Read ${y.r}% · Quiz ${y.q==null?'—':y.q+'%'} · Exam ${y.e==null?'—':y.e+'%'}</span><b>${y.fin==null?'—':grade(y.fin)+' '+y.fin+'%'}</b></div>`})}
+  <div className="sub" style=${{marginTop:8}}>Course grade: readings 20%, pop quiz 30%, exam 50%. Your best attempt counts, and final grades appear after the exam.</div></section>`}
+
+function App(){
+ const [u,setU]=useState(()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.read&&r.scores)return r}catch(e){}return {read:{p10:true,p11:true,p12:true},scores:{p1q:67}}});
+ useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(u))}catch(e){}},[u]);
+ return html`<main><${Uni} u=${u} onChange=${setU}/>
+  <div className="row" style=${{justifyContent:'center'}}><button className="btn danger" onClick=${()=>window.confirm('Reset all readings, quiz scores and grades?')&&setU({read:{},scores:{}})}>Reset progress</button></div></main>`}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script></body></html>
